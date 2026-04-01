@@ -1,0 +1,640 @@
+﻿<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Anna Bettini - Candidatura Nicole P Cosmetics</title>
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=Montserrat:wght@400;500;700;900&family=Playfair+Display:ital,wght@0,700;1,700&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            --bg-primary: #FDE8ED; 
+            --bg-secondary: #F9CADA; 
+            --hot-pink: #D91C5C; 
+            --dark-text: #1A1A1A; 
+            --burgundy: #7A2035;
+            --neon-pink: #FF1493;
+            --cream: #FFF5F7;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Montserrat', sans-serif;
+            color: var(--dark-text);
+            background-color: var(--bg-primary);
+            overflow-x: hidden;
+        }
+
+        /* ============ HERO E FOOTER CREATIVI ============ */
+        .hero-creativa, .footer-creativa {
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            overflow: hidden;
+            background: linear-gradient(135deg, var(--cream) 0%, var(--bg-primary) 50%, var(--bg-secondary) 100%);
+        }
+
+        .hero-creativa {
+            min-height: 100vh;
+        }
+
+        .footer-creativa {
+            min-height: 60vh;
+            padding: 10vh 20px;
+        }
+
+        /* Forme organiche animate in background */
+        .blob {
+            position: absolute;
+            border-radius: 50%;
+            filter: blur(60px);
+            opacity: 0.6;
+            animation: float 8s ease-in-out infinite;
+        }
+
+        .blob-1 {
+            width: 400px;
+            height: 400px;
+            background: var(--hot-pink);
+            top: -100px;
+            right: -100px;
+            animation-delay: 0s;
+        }
+
+        .blob-2 {
+            width: 300px;
+            height: 300px;
+            background: var(--burgundy);
+            bottom: -50px;
+            left: -100px;
+            animation-delay: 2s;
+        }
+
+        .blob-3 {
+            width: 250px;
+            height: 250px;
+            background: var(--neon-pink);
+            top: 50%;
+            left: 20%;
+            animation-delay: 4s;
+            opacity: 0.4;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translate(0, 0) scale(1); }
+            33% { transform: translate(30px, -30px) scale(1.1); }
+            66% { transform: translate(-20px, 20px) scale(0.9); }
+        }
+
+        /* Elementi decorativi fluttuanti */
+        .floating-element {
+            position: absolute;
+            pointer-events: none;
+            animation: floatRotate 6s ease-in-out infinite;
+        }
+
+        .star {
+            font-size: 2rem;
+            color: var(--hot-pink);
+        }
+
+        .star-1 { top: 15%; left: 10%; animation-delay: 0s; }
+        .star-2 { top: 25%; right: 15%; animation-delay: 1s; font-size: 1.5rem; }
+        .star-3 { bottom: 30%; left: 15%; animation-delay: 2s; font-size: 2.5rem; }
+        .star-4 { bottom: 20%; right: 10%; animation-delay: 3s; font-size: 1.8rem; }
+
+        .heart {
+            font-size: 1.5rem;
+            color: var(--burgundy);
+        }
+
+        .heart-1 { top: 40%; right: 8%; animation-delay: 1.5s; }
+        .heart-2 { bottom: 40%; left: 8%; animation-delay: 2.5s; }
+
+        @keyframes floatRotate {
+            0%, 100% { transform: translateY(0) rotate(0deg); }
+            50% { transform: translateY(-20px) rotate(180deg); }
+        }
+
+        /* Container principale hero/footer */
+        .hero-container {
+            position: relative;
+            z-index: 10;
+            text-align: center;
+            padding: 40px 20px;
+            max-width: 1200px;
+        }
+
+        /* Badge animato */
+        .hero-badge {
+            display: inline-block;
+            background: var(--hot-pink);
+            color: white;
+            padding: 12px 30px;
+            font-size: 0.85rem;
+            font-weight: 900;
+            letter-spacing: 4px;
+            text-transform: uppercase;
+            border-radius: 50px;
+            margin-bottom: 30px;
+            animation: slideDown 1s ease-out, pulse 2s ease-in-out infinite 1s;
+            box-shadow: 0 10px 30px rgba(217, 28, 92, 0.4);
+        }
+
+        @keyframes slideDown {
+            from { opacity: 0; transform: translateY(-50px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+        }
+
+        /* Titolo principale */
+        .hero-title {
+            position: relative;
+            margin-bottom: 20px;
+        }
+
+        .hero-title h1 {
+            font-size: clamp(2.5rem, 8vw, 6rem);
+            font-weight: 900;
+            text-transform: uppercase;
+            line-height: 1.1;
+            color: var(--dark-text);
+            position: relative;
+            display: inline-block;
+            animation: fadeInUp 1.2s ease-out;
+        }
+
+        .hero-title h1::before,
+        .hero-title h1::after {
+            content: attr(data-text);
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            opacity: 0;
+        }
+
+        .hero-title h1::before {
+            color: var(--hot-pink);
+            animation: glitch1 0.3s ease-out 1.5s;
+        }
+
+        .hero-title h1::after {
+            color: var(--burgundy);
+            animation: glitch2 0.3s ease-out 1.5s;
+        }
+
+        @keyframes glitch1 {
+            0%, 100% { opacity: 0; transform: translate(0); }
+            20% { opacity: 0.8; transform: translate(-5px, 5px); }
+            40% { opacity: 0.8; transform: translate(5px, -5px); }
+            60% { opacity: 0.8; transform: translate(-5px, -5px); }
+            80% { opacity: 0.8; transform: translate(5px, 5px); }
+        }
+
+        @keyframes glitch2 {
+            0%, 100% { opacity: 0; transform: translate(0); }
+            20% { opacity: 0.8; transform: translate(5px, -5px); }
+            40% { opacity: 0.8; transform: translate(-5px, 5px); }
+            60% { opacity: 0.8; transform: translate(5px, 5px); }
+            80% { opacity: 0.8; transform: translate(-5px, -5px); }
+        }
+
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(40px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Sottotitolo elegante */
+        .hero-subtitle {
+            font-family: 'Playfair Display', serif;
+            font-style: italic;
+            font-size: clamp(1.5rem, 4vw, 2.5rem);
+            color: var(--hot-pink);
+            margin-bottom: 40px;
+            animation: fadeInUp 1.4s ease-out;
+        }
+
+        .hero-pitch-container {
+            position: relative;
+            max-width: 850px;
+            margin: 0 auto;
+            animation: fadeInUp 1.6s ease-out;
+        }
+
+        .hero-pitch-text {
+            font-size: 1.1rem;
+            line-height: 1.9;
+            font-weight: 500;
+            text-align: center;
+            color: var(--dark-text);
+        }
+
+        .hero-pitch-text strong {
+            color: var(--hot-pink);
+            font-size: 1.2rem;
+            font-weight: 700;
+        }
+
+        .hero-cta {
+            margin-top: 50px;
+            animation: fadeInUp 1.8s ease-out;
+        }
+
+        .hero-cta .note {
+            font-family: 'Caveat', cursive;
+            font-size: 2.5rem;
+            color: var(--hot-pink);
+            transform: rotate(-4deg);
+            display: inline-block;
+            margin-bottom: 20px;
+        }
+
+        /* ============ MARQUEE ============ */
+        .marquee-container {
+            width: 100%;
+            background: linear-gradient(90deg, var(--hot-pink), var(--burgundy));
+            color: white;
+            padding: 20px 0;
+            overflow: hidden;
+            white-space: nowrap;
+            position: relative;
+            z-index: 10;
+            transform: rotate(-2deg) scale(1.05);
+            margin: -20px 0;
+            box-shadow: 0 10px 40px rgba(217, 28, 92, 0.4);
+        }
+
+        .marquee-content {
+            display: inline-block;
+            font-size: 1.2rem;
+            font-weight: 900;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            animation: scroll 15s linear infinite;
+        }
+
+        .marquee-content span {
+            margin: 0 30px;
+        }
+
+        @keyframes scroll {
+            0% { transform: translateX(0); }
+            100% { transform: translateX(-50%); }
+        }
+
+        /* ============ SEZIONI PRODOTTO ============ */
+        .section-product {
+            padding: 12vh 8vw;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 60px;
+            align-items: center;
+        }
+
+        .bg-alternate {
+            background-color: var(--bg-secondary);
+        }
+
+        .section-product.reverse {
+            direction: rtl; 
+        }
+        .section-product.reverse > * {
+            direction: ltr; 
+        }
+
+        .text-box h2 {
+            font-size: 4rem;
+            margin-bottom: 20px;
+            color: var(--dark-text);
+            font-weight: 900;
+            text-transform: uppercase;
+            line-height: 1.1;
+        }
+
+        /* Classe per i titoli calligrafici (idratata, cattive intenzioni, ecc) */
+        .serif-italic {
+            font-family: 'Playfair Display', serif;
+            font-style: italic;
+            text-transform: none;
+            color: var(--hot-pink);
+            font-weight: 700;
+        }
+        
+        .text-box p {
+            font-size: 1.15rem;
+            line-height: 1.7;
+            margin-bottom: 30px;
+            font-weight: 500;
+        }
+
+        .note {
+            font-family: 'Caveat', cursive;
+            font-size: 2.2rem;
+            color: var(--hot-pink);
+            transform: rotate(-4deg);
+            display: inline-block;
+        }
+
+        .single-line-note {
+            white-space: nowrap;
+            font-size: clamp(1.4rem, 2.5vw, 2.2rem); 
+        }
+
+        .single-img-wrapper img {
+            width: 100%;
+            border-radius: 8px;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.15);
+            transform: rotate(2deg);
+            transition: transform 0.3s ease;
+        }
+        
+        .single-img-wrapper img:hover {
+            transform: scale(1.02) rotate(0deg);
+        }
+
+        .section-product.reverse .single-img-wrapper img {
+            transform: rotate(-2deg);
+        }
+
+        .double-img-wrapper {
+            position: relative;
+            height: 500px;
+            width: 100%;
+        }
+
+        .double-img-wrapper img {
+            position: absolute;
+            border-radius: 8px;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.15);
+            transition: transform 0.3s ease, z-index 0s;
+        }
+
+        .double-img-wrapper img:nth-child(1) {
+            width: 65%;
+            left: 0;
+            top: 0;
+            z-index: 1;
+            transform: rotate(-3deg);
+        }
+
+        .double-img-wrapper img:nth-child(2) {
+            width: 55%;
+            right: 0;
+            bottom: 20px;
+            z-index: 2;
+            transform: rotate(4deg);
+        }
+
+        .double-img-wrapper img:hover {
+            transform: scale(1.05) rotate(0deg);
+            z-index: 10;
+        }
+
+        .section-product.reverse .double-img-wrapper img:nth-child(1) {
+            right: 0;
+            left: auto;
+            transform: rotate(3deg);
+        }
+
+        .section-product.reverse .double-img-wrapper img:nth-child(2) {
+            left: 0;
+            right: auto;
+            transform: rotate(-4deg);
+        }
+
+        /* Stile specifico per Bottiglia e Grafica sovrapposta */
+        .bottle-graphic-wrapper {
+            position: relative;
+            height: 500px;
+            width: 100%;
+        }
+
+        .bottle-graphic-wrapper img {
+            position: absolute;
+            border-radius: 8px;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.15);
+            transition: transform 0.3s ease;
+        }
+
+        .bottle-graphic-wrapper img.bottle {
+            width: 55%;
+            right: 0;
+            top: 0;
+            z-index: 1; 
+            transform: rotate(3deg);
+        }
+
+        .bottle-graphic-wrapper img.graphic {
+            width: 48%; /* Ingrandita al punto giusto rispetto al 38% di prima */
+            left: 5%;
+            bottom: 12%; 
+            z-index: 2; 
+            transform: rotate(-4deg);
+        }
+
+        .bottle-graphic-wrapper img:hover {
+            transform: scale(1.05) rotate(0deg);
+            z-index: 10;
+        }
+
+        /* Transizione tematica e sezione profumatori */
+        .section-profumatori {
+            padding: 15vh 5vw;
+            text-align: center;
+            /* Sfumatura evidente per stacco argomento */
+            background: linear-gradient(180deg, var(--bg-secondary) 0%, #EDB8C8 35%, var(--cream) 100%);
+        }
+        
+        .section-profumatori h2 {
+            font-size: 4vw;
+            margin-bottom: 10px;
+            font-weight: 900;
+            text-transform: uppercase;
+            line-height: 1.1;
+        }
+
+        .profumatori-gallery {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 30px;
+            margin-top: 50px;
+            flex-wrap: wrap;
+        }
+
+        /* Immagini profumatori più piccole */
+        .profumatori-gallery img {
+            width: 22%; 
+            min-width: 180px; 
+            border-radius: 4px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+            transition: transform 0.3s ease;
+        }
+        
+        .profumatori-gallery img:nth-child(1) { transform: rotate(-3deg); z-index: 2; }
+        .profumatori-gallery img:nth-child(2) { transform: translateY(15px) scale(1.02) rotate(4deg); z-index: 1; }
+
+        .profumatori-gallery img:hover {
+            transform: rotate(0deg) scale(1.08);
+            z-index: 5;
+        }
+
+        /* Responsive */
+        @media (max-width: 900px) {
+            .section-product { 
+                grid-template-columns: 1fr; 
+                gap: 30px; 
+                padding: 10vh 5vw; 
+                text-align: center; 
+            }
+            .text-box h2 { font-size: 2.8rem; }
+            .hero-pitch-box { padding: 30px; }
+            .double-img-wrapper, .bottle-graphic-wrapper { height: 400px; }
+            .profumatori-gallery img { 
+                width: 60%; 
+                transform: none !important; 
+                margin-bottom: 20px; 
+            }
+            .bottle-graphic-wrapper img.graphic { width: 55%; left: 10%; bottom: 10%; } /* Adattamento mobile */
+            .blob { display: none; }
+            .floating-element { font-size: 1rem !important; }
+            .section-profumatori h2 { font-size: 2.5rem; }
+        }
+    </style>
+    <base target="_blank">
+</head>
+<body>
+
+    <header class="hero-creativa">
+        <div class="blob blob-1"></div>
+        <div class="blob blob-2"></div>
+        <div class="blob blob-3"></div>
+
+        <div class="floating-element star star-1">✦</div>
+        <div class="floating-element star star-2">✦</div>
+        <div class="floating-element star star-3">✦</div>
+        <div class="floating-element star star-4">✦</div>
+        <div class="floating-element heart heart-1">♥</div>
+        <div class="floating-element heart heart-2">♥</div>
+
+        <div class="hero-container">
+            <div class="hero-badge">Candidatura Creativa</div>
+
+            <div class="hero-title">
+                <h1 data-text="ANNA BETTINI">ANNA BETTINI</h1>
+            </div>
+
+            <div class="hero-subtitle">× Il Team Nicole P</div>
+
+            <div class="hero-pitch-container">
+                    <p class="hero-pitch-text">
+                        <strong>L'Obiettivo:</strong> Entrare a far parte della vostra squadra creativa e alzare l'asticella.<br><br>
+                        Questa mini-collezione lifestyle non è solo un progetto, ma l'estrazione visiva dell'anima sfacciata, iconica e fieramente femminile del brand. Ho plasmato naming, palette, materiali e grafiche come un manifesto nudo e crudo della mia visione e del potenziale esplosivo di una collaborazione futura.
+                    </p>
+            </div>
+
+            <div class="hero-cta">
+                <div class="note">Let's make some noise.</div>
+            </div>
+        </div>
+    </header>
+
+    <div class="marquee-container">
+        <div class="marquee-content">
+            <span>✦</span> ART DIRECTION PITCH <span>✦</span> ANNA BETTINI FOR NICOLE P <span>✦</span> READY TO GLOW? <span>✦</span> ART DIRECTION PITCH <span>✦</span> ANNA BETTINI FOR NICOLE P <span>✦</span> READY TO GLOW? <span>✦</span>
+        </div>
+    </div>
+
+    <section class="section-product">
+        <div class="text-box">
+            <h2>L'Unica cosa che deve scaldarsi...</h2>
+            <p>È l'<span class="serif-italic">atmosfera</span>. Abbiamo preso l'oggetto meno glamour dell'estate (la borsa termica) e l'abbiamo trasformato in uno statement piece. Tessuti opachi, manici a contrasto e un lettering elegante ma deciso.</p>
+            <div class="note">Il main character dei pic-nic estivi.</div>
+        </div>
+        <div class="single-img-wrapper">
+            <img src="borsa_termica.jpg" alt="Borsa Termica Rosa">
+        </div>
+    </section>
+
+    <section class="section-product reverse bg-alternate">
+        <div class="text-box">
+            <h2>Infastidita ma <span class="serif-italic">idratata</span>.</h2>
+            <p>Il pattern a righe verticali richiama le classiche cabine dei lidi vintage italiani, ma il copy rompe l'illusione romantica. Colori vividi, acidi e vibranti per farsi notare anche sotto l'ombrellone, mantenendo l'attitude intatta.</p>
+        </div>
+        <div class="bottle-graphic-wrapper">
+            <img src="borraccia_arancio.jpg" alt="Borraccia" class="bottle">
+            <img src="grafica_infastidita.png" alt="Grafica Dettagli" class="graphic">
+        </div>
+    </section>
+
+    <section class="section-product">
+        <div class="text-box">
+            <h2>Trucco, Chiavi e<br><span class="serif-italic">Cattive Intenzioni.</span></h2>
+            <p>L'essenziale per sopravvivere alla giornata (o alla serata). Dettagli bold, colori a forte contrasto e lettering tridimensionale. Perfetta per chi fa sempre un'entrata trionfale.</p>
+            <div class="note single-line-note">Dettagli sfacciati per chi non chiede permesso.</div>
+        </div>
+        <div class="single-img-wrapper">
+            <img src="pochette_fronte.jpg" alt="Pochette Fronte">
+        </div>
+    </section>
+
+    <section class="section-product reverse bg-alternate">
+        <div class="text-box">
+            <h2>Standard<br><span class="serif-italic">Alti</span>.</h2>
+            <p>Azzurro polvere e pattern a scacchi borgogna. Un contrasto cromatico inaspettato e ricercato per stendersi al sole tenendo lontani i fastidi e le vibrazioni negative.</p>
+        </div>
+        <div class="double-img-wrapper">
+            <img src="telo_mare_1.jpg" alt="Telo Mare Vista Intera">
+            <img src="telo_mare_2.jpg" alt="Telo Mare Dettaglio">
+        </div>
+    </section>
+
+    <section class="section-profumatori">
+        <h2>In ritardo, ma...</h2>
+        <p class="serif-italic" style="font-size: 3rem; margin-top: -10px; margin-bottom: 20px;">Il make-up è intatto.</p>
+        <p style="margin-top: 20px; font-size: 1.15rem; max-width: 700px; margin-left: auto; margin-right: auto; line-height: 1.6;">I lunghi viaggi (o il traffico cittadino) non sono mai stati così chic. Car air fresheners ironici e sagomati, completi di packaging personalizzato in perfetto stile "Powerful Bitches". Il piccolo dettaglio irrinunciabile per sfrecciare con stile.</p>
+        <p style="margin-top: 20px; font-size: 1.1rem; max-width: 700px; margin-left: auto; margin-right: auto; line-height: 1.6;">Immaginate un'essenza che evochi il lusso puro, un cocktail sofisticato di Ambra, Vaniglia Nera e un accenno di Pelle, richiamando gli interni di un'auto d'epoca e il mondo Nightwear del brand. È una fragranza che non si limita a profumare, ma avvolge, seduce ed è inconfondibilmente decisa.</p>
+        
+        <div class="profumatori-gallery">
+            <img src="profumatore_pack_1.jpg" alt="Packaging Profumatore In Ritardo">
+            <img src="profumatore_dettaglio.jpg" alt="Profumatori Auto Dettaglio">
+        </div>
+    </section>
+
+    <footer class="footer-creativa">
+        <div class="blob blob-1" style="width: 250px; height: 250px;"></div>
+        <div class="blob blob-2" style="width: 200px; height: 200px;"></div>
+        
+        <div class="floating-element star star-1" style="top: 20%; left: 20%;">✦</div>
+        <div class="floating-element heart heart-1" style="bottom: 30%; right: 20%;">♥</div>
+
+        <div class="hero-container">
+            <div class="hero-title">
+                <h1 data-text="PRONTI A CREARE" style="font-size: clamp(2rem, 6vw, 4.5rem);">PRONTI A CREARE</h1><br>
+                <h1 data-text="QUALCOSA DI ICONICO?" style="font-size: clamp(2rem, 6vw, 4.5rem); color: var(--hot-pink);">QUALCOSA DI ICONICO?</h1>
+            </div>
+            
+            <div class="hero-cta" style="margin-top: 30px;">
+                <div class="note">Let's make some noise.</div>
+            </div>
+        </div>
+    </footer>
+
+</body>
+</html>
